@@ -36,7 +36,16 @@ async function run() {
     const productsCoolection = db.collection('products');
      
     app.get('/products', async (req, res) => {
-      const cursor = productsCoolection.find();
+
+      console.log(req.query)
+      const email = req.query.email;
+      const query = {}
+      if (email) {
+        query.email = email;
+      }
+
+       const cursor = productsCoolection.find[(query)];
+      //sort({price_min: -1}).limit(5);
       const result = await cursor.toArray();
       res.send(result)
     });
